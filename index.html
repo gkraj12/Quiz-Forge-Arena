@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizForge Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <div class="logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M6 4h12v4H6V4Zm0 6h12v10H6V10Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M9 13h6M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>QuizForge Arena</h1>
+                    <p>Quiz, wager, survive, review.</p>
+                </div>
+            </div>
+            <div class="toolbar">
+                <button class="icon-btn" id="soundBtn" title="Sound on/off" aria-label="Sound on/off">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4 9v6h4l5 4V5L8 9H4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M16 9c1.2 1.6 1.2 4.4 0 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="pill-btn" id="resetBtn">Reset</button>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="arena">
+                <div id="startScreen" class="start-screen">
+                    <div class="start-grid">
+                        <div class="start-copy">
+                            <div class="name-row">
+                                
+                                <input id="playerName" type="text" maxlength="18" placeholder="Your name" value="Gaurav">
+                                <button class="primary-btn" id="startBtn">Start Mission</button>
+                            </div>
+                        </div>
+                        <div class="illustration" aria-hidden="true">
+                            <div class="card-stack">
+                                <div class="quiz-card"><span></span><b>2x</b><b>?</b></div>
+                                <div class="quiz-card"><span></span><b>JS</b><b>CSS</b></div>
+                                <div class="quiz-card"><span></span><b>+50</b><b>OK</b></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="gameScreen" class="hidden">
+                    <div class="mission-map" id="missionMap">
+                        <div class="map-head">
+                            <div>
+                                <h2 id="missionTitle">Mission 1</h2>
+                                <p id="missionText">Pick the strongest answer before the timer fades.</p>
+                            </div>
+                            <div class="timer-ring" id="timerRing"><span id="timerText">20</span></div>
+                        </div>
+                        <div class="nodes" id="nodes"></div>
+                    </div>
+
+                    <div class="question-zone">
+                        <div class="meta-row">
+                            <span class="tag" id="subjectTag">HTML</span>
+                            <span class="tag hot" id="difficultyTag">Starter</span>
+                            <span class="tag" id="questionCounter">1 / 5</span>
+                        </div>
+                        <h2 class="question" id="questionText"></h2>
+                        <div class="options" id="options"></div>
+                        <div class="console" id="consoleBox">
+                            <strong>Mission Console</strong>
+                            <p>Choose your answer. Confidence multiplier changes your risk and reward.</p>
+                        </div>
+                        <div class="controls">
+                            <div class="confidence">
+                                <label for="confidenceRange">
+                                    <span>Confidence wager</span>
+                                    <strong id="confidenceText">60%</strong>
+                                </label>
+                                <input id="confidenceRange" type="range" min="20" max="100" step="10" value="60">
+                            </div>
+                            <button class="primary-btn" id="nextBtn" disabled>Next Question</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="finishScreen" class="finish-screen hidden">
+                    <h2 id="finishTitle">Mission Complete</h2>
+                    <p id="finishText"></p>
+                    <div class="score-row">
+                        <button class="primary-btn" id="playAgainBtn">Play Again</button>
+                        <button class="pill-btn" id="reviewBtn">Review Answers</button>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="side">
+                <section class="panel">
+                    <h3>Live Score</h3>
+                    <div class="score-grid">
+                        <div class="stat"><span>Score</span><strong id="scoreValue">0</strong></div>
+                        <div class="stat"><span>Streak</span><strong id="streakValue">0</strong></div>
+                        <div class="stat"><span>Shield</span><strong id="shieldValue">1</strong></div>
+                        <div class="stat"><span>Accuracy</span><strong id="accuracyValue">0%</strong></div>
+                    </div>
+                </section>
+                <section class="panel">
+                    <h3>Subject Deck</h3>
+                    <div class="subject-grid" id="subjectGrid"></div>
+                </section>
+                <section class="panel">
+                    <h3>Power Move</h3>
+                    <div class="lifeline">
+                        <button class="pill-btn" id="fiftyBtn">50:50</button>
+                        <button class="pill-btn" id="shieldBtn">Use Shield</button>
+                    </div>
+                </section>
+                <section class="panel">
+                    <h3>Leaderboard</h3>
+                    <div class="leaderboard" id="leaderboard"></div>
+                </section>
+                <section class="panel hidden" id="reviewPanel">
+                    <h3>Review Cards</h3>
+                    <div class="review-list" id="reviewList"></div>
+                </section>
+            </aside>
+        </main>
+    </div>
+     <script src="data.js"></script>
+    <script src="script.js"></script>
+    
+</body>
+</html>
